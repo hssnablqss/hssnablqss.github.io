@@ -79,7 +79,7 @@ window.PORTFOLIO_DATA = {
             category: 'Web',
             desc: 'An e-commerce web application featuring customer and administrator modules. Customers can browse products and manage their shopping cart, while administrators manage product information through a centralized system.',
             tags: ['Web Development', 'Database', 'System Development'],
-            img: 'assets/images/project-5.png',
+            img: 'assets/images/Project-5.png',
             screenshots: [
                 'assets/images/project-5-1.png',
                 'assets/images/project-5-2.png',
@@ -97,7 +97,7 @@ window.PORTFOLIO_DATA = {
             category: 'Chatbot',
             desc: 'An interactive academic assistant developed for UiTM Kuala Terengganu students. The chatbot provides convenient access to academic information, course details, study plans and frequently asked questions through a conversational interface.',
             tags: ['Chatbot', 'Application Development'],
-            img: 'assets/images/project-6.png',
+            img: 'assets/images/Project-6.png',
             screenshots: [
                 'assets/images/project-6-1.png',
                 'assets/images/project-6-2.png',
@@ -114,7 +114,7 @@ window.PORTFOLIO_DATA = {
             category: 'Web',
             desc: 'An online poetry platform that allows users to discover, search, read and bookmark literary works. The system combines creative content with digital library features and a user-friendly reading interface to encourage appreciation of poetry.',
             tags: ['Web Development', 'System Development'],
-            img: 'assets/images/project-9.png',
+            img: 'assets/images/Project-9.png',
             screenshots: [
                 'assets/images/project-9-1.png',
                 'assets/images/project-9-2.png',
