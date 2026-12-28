@@ -378,8 +378,7 @@ $('detailBody').addEventListener('pointerup',e=>{
 });
 $('detailBody').addEventListener('pointercancel',()=>swipeStart=null);
 if (!document.getElementById('contactForm')) return;
-const keys = ['name', 'email', 'msg'];
-const keys=['name','email','msg'];function error(key,message){$(key+'Field').classList.toggle('error',!!message);$(key+'Msg').textContent=message;$(key).setAttribute('aria-invalid',String(!!message));}
+const keys = ['name', 'email', 'msg'];function error(key,message){$(key+'Field').classList.toggle('error',!!message);$(key+'Msg').textContent=message;$(key).setAttribute('aria-invalid',String(!!message));}
 function check(key){const field=$(key),v=field.value.trim();const err=!v?({name:'Please enter your name.',email:'Please enter your email.',msg:'Please enter a message.'}[key]):key==='email'&&!field.validity.valid?'Please enter a valid email address.':'';error(key,err);return !err;}
 keys.forEach(key=>{$(key).addEventListener('input',()=>{if($(key).getAttribute('aria-invalid')==='true')check(key);$('formStatus').textContent='';});$(key).addEventListener('blur',()=>{if($(key).value.trim())check(key);});});
 $('contactForm').addEventListener('submit',e=>{e.preventDefault();const invalid=keys.filter(key=>!check(key));if(invalid.length){$('formStatus').textContent='Please fix the highlighted fields.';$(invalid[0]).focus();return;}const dest=document.querySelector('.contact-links a[href^="mailto:"]').getAttribute('href');if(dest.includes('your.email@example.com')){$('formStatus').textContent='Add your real contact email before using the form.';return;}const subject=encodeURIComponent('Project inquiry from '+$('name').value.trim());const body=encodeURIComponent($('msg').value.trim()+'\n\n— '+$('name').value.trim()+' ('+$('email').value.trim()+')');$('formStatus').textContent='Opening your email draft. Send it from your email app.';location.href=dest+'?subject='+subject+'&body='+body;});
