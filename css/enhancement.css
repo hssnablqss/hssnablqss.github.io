@@ -991,3 +991,13 @@ img[data-profile-photo] {
 #skillsGrid .tool-chip:hover {
     box-shadow: 0 0 12px var(--skill-color, #60a5fa);
 }
+
+#skillsGrid .tool-icon {
+    display: none !important;
+}
+
+#skillsGrid .tool-chip {
+    justify-content: center;
+    padding: 12px 18px !important;
+    gap: 0 !important;
+}
