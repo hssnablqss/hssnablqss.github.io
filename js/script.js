@@ -22,6 +22,7 @@ function applyTheme(){const dark=theme==='dark';document.body.classList.toggle('
 $('themeBtn').addEventListener('click',()=>{theme=theme==='dark'?'light':'dark';try{localStorage.setItem('husna-dashboard-theme-arcade',theme);}catch{}applyTheme();});applyTheme();
 // Profile and links are configured in js/data.js.
 const profile=window.PORTFOLIO_DATA;
+ 
 document.querySelectorAll('[data-profile-photo]').forEach(img=>{
   img.addEventListener('load',()=>img.hidden=false);
   img.addEventListener('error',()=>img.hidden=true);
@@ -376,6 +377,8 @@ $('detailBody').addEventListener('pointerup',e=>{
   if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)){index+=dx<0?1:-1;renderDetail();}
 });
 $('detailBody').addEventListener('pointercancel',()=>swipeStart=null);
+if (!document.getElementById('contactForm')) return;
+const keys = ['name', 'email', 'msg'];
 const keys=['name','email','msg'];function error(key,message){$(key+'Field').classList.toggle('error',!!message);$(key+'Msg').textContent=message;$(key).setAttribute('aria-invalid',String(!!message));}
 function check(key){const field=$(key),v=field.value.trim();const err=!v?({name:'Please enter your name.',email:'Please enter your email.',msg:'Please enter a message.'}[key]):key==='email'&&!field.validity.valid?'Please enter a valid email address.':'';error(key,err);return !err;}
 keys.forEach(key=>{$(key).addEventListener('input',()=>{if($(key).getAttribute('aria-invalid')==='true')check(key);$('formStatus').textContent='';});$(key).addEventListener('blur',()=>{if($(key).value.trim())check(key);});});
