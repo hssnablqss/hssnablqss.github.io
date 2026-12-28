@@ -108,30 +108,6 @@ window.PORTFOLIO_DATA = {
             video: ''
         },
 
-        // {
-        //     name: 'Cafe Triple E',
-        //     letter: 'CTE',
-        //     category: 'Systems',
-        //     desc: 'A cafe management system designed to organize business operations and records through a structured digital interface. The project demonstrates practical system development and database management.',
-        //     tags: ['System Development', 'Database'],
-        //     img: 'assets/images/project-7.png',
-        //     screenshots: [],
-        //     previewUrl: '',
-        //     video: ''
-        // },
-
-        // {
-        //     name: 'Cafe Lestari',
-        //     letter: 'CL',
-        //     category: 'Systems',
-        //     desc: 'A cafe-focused application designed to organize operational information and support more efficient record management through a structured database system.',
-        //     tags: ['System Development', 'Database'],
-        //     img: 'assets/images/project-8.png',
-        //     screenshots: [],
-        //     previewUrl: '',
-        //     video: ''
-        // },
-
         {
             name: 'PoeticSystem',
             letter: 'PS',
