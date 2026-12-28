@@ -953,98 +953,42 @@ img[data-profile-photo] {
     min-height: 130px !important;
 }
 
-/* Skill category colours */
-#skillsGrid .toolkit-group:nth-child(1) {
-    --skill-color: #60a5fa;
-}
-
-#skillsGrid .toolkit-group:nth-child(2) {
-    --skill-color: #f97316;
-}
-
-#skillsGrid .toolkit-group:nth-child(3) {
-    --skill-color: #34d399;
-}
-
-#skillsGrid .toolkit-group:nth-child(4) {
-    --skill-color: #22d3ee;
-}
-
-#skillsGrid .toolkit-group:nth-child(5) {
-    --skill-color: #a78bfa;
-}
-
-#skillsGrid .toolkit-group:nth-child(6) {
-    --skill-color: #fbbf24;
-}
-
-#skillsGrid .toolkit-group:nth-child(7) {
-    --skill-color: #f472b6;
-}
-
-/* Coloured borders only */
-#skillsGrid .tool-chip {
-    border: 1px solid var(--skill-color, #60a5fa) !important;
-    transition: box-shadow 0.25s ease;
-}
-
-#skillsGrid .tool-chip:hover {
-    box-shadow: 0 0 12px var(--skill-color, #60a5fa);
-}
+/* SKILLS FINAL FIX */
 
 #skillsGrid .tool-icon {
     display: none !important;
 }
 
 #skillsGrid .tool-chip {
-    justify-content: center;
-    padding: 12px 18px !important;
+    padding: 12px 20px !important;
     gap: 0 !important;
+    border: 1.5px solid var(--skill-border, #60a5fa) !important;
 }
 
-/* Remove all skill logos and initials */
-#skills #skillsGrid .tool-chip .tool-icon {
-    display: none !important;
-}
-
-/* Skill category colours */
 #skillsGrid .toolkit-group:nth-child(1) {
-    --accent: #60a5fa;
+    --skill-border: #60a5fa;
 }
 
 #skillsGrid .toolkit-group:nth-child(2) {
-    --accent: #fb923c;
+    --skill-border: #fb923c;
 }
 
 #skillsGrid .toolkit-group:nth-child(3) {
-    --accent: #34d399;
+    --skill-border: #34d399;
 }
 
 #skillsGrid .toolkit-group:nth-child(4) {
-    --accent: #22d3ee;
+    --skill-border: #22d3ee;
 }
 
 #skillsGrid .toolkit-group:nth-child(5) {
-    --accent: #a78bfa;
+    --skill-border: #a78bfa;
 }
 
 #skillsGrid .toolkit-group:nth-child(6) {
-    --accent: #fbbf24;
+    --skill-border: #fbbf24;
 }
 
 #skillsGrid .toolkit-group:nth-child(7) {
-    --accent: #f472b6;
-}
-
-/* Enhanced skill buttons */
-#skills #skillsGrid .tool-chip {
-    border: 1.5px solid var(--accent, #60a5fa) !important;
-    padding: 14px 20px !important;
-    border-radius: 12px !important;
-    justify-content: center !important;
-    gap: 0 !important;
-}
-
-#skills #skillsGrid .tool-chip:hover {
-    box-shadow: 0 0 15px var(--accent, #60a5fa);
+    --skill-border: #f472b6;
 }
