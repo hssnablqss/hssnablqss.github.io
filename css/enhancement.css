@@ -992,3 +992,46 @@ img[data-profile-photo] {
 #skillsGrid .toolkit-group:nth-child(7) {
     --skill-border: #f472b6;
 }
+
+/* Colour-coded skill filters */
+#skillFilters button:nth-child(1) {
+    --filter-color: #60a5fa;
+}
+
+#skillFilters button:nth-child(2) {
+    --filter-color: #60a5fa;
+}
+
+#skillFilters button:nth-child(3) {
+    --filter-color: #fb923c;
+}
+
+#skillFilters button:nth-child(4) {
+    --filter-color: #34d399;
+}
+
+#skillFilters button:nth-child(5) {
+    --filter-color: #22d3ee;
+}
+
+#skillFilters button:nth-child(6) {
+    --filter-color: #a78bfa;
+}
+
+#skillFilters button:nth-child(7) {
+    --filter-color: #fbbf24;
+}
+
+#skillFilters button:nth-child(8) {
+    --filter-color: #f472b6;
+}
+
+#skillFilters button {
+    border: 1px solid var(--filter-color, #60a5fa) !important;
+    transition: box-shadow .25s ease;
+}
+
+#skillFilters button:hover,
+#skillFilters button.active {
+    box-shadow: 0 0 12px var(--filter-color, #60a5fa);
+}
