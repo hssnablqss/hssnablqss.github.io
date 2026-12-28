@@ -1,0 +1,1525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Husna Balqis Wan Yusoff — Interactive Developer Portfolio">
+
+    <title>Husna Balqis Wan Yusoff — Portfolio</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/effects.css">
+    <link rel="stylesheet" href="css/blue.css">
+    <link rel="stylesheet" href="css/about.css">
+    <link rel="stylesheet" href="css/media.css">
+    <link rel="stylesheet" href="css/cinematic.css">
+    <link rel="stylesheet" href="css/case-study.css">
+    <link rel="stylesheet" href="css/experience.css?v=1">
+    <link rel="stylesheet" href="css/profile-card.css">
+    <link rel="stylesheet" href="css/enhancement.css?v=3">
+
+    <noscript>
+        <link rel="stylesheet" href="css/no-script.css">
+    </noscript>
+    <!-- Scoped styles for education and contact additions. -->
+    <style>
+        #educationCard .degree-details {
+            display: none;
+            margin-top: 18px;
+        }
+        #educationCard:has([data-education="degree"][aria-pressed="true"]) .degree-details {
+            display: block;
+        }
+        #educationCard .university-profile {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px;
+            background: #3b82f60d;
+            border: 1px solid var(--line);
+            border-radius: 12px;
+        }
+        #educationCard .university-logo-box {
+            width: 62px;
+            height: 62px;
+            flex-shrink: 0;
+            display: grid;
+            place-items: center;
+            position: relative;
+            border-radius: 10px;
+            background: #fff;
+            color: #33216c;
+            font-weight: 700;
+            overflow: hidden;
+        }
+        #educationCard .university-logo {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            padding: 5px;
+            box-sizing: border-box;
+            background: #fff;
+            object-fit: contain;
+        }
+        #educationCard .university-logo[hidden] { display: none; }
+        #educationCard .university-name {
+            min-width: 0;
+        }
+        #educationCard .university-name h3 {
+            font-size: 16px;
+            margin: 0 0 5px;
+            overflow-wrap: anywhere;
+        }
+        #educationCard .university-name p {
+            font-size: 13px;
+            color: var(--muted);
+            margin: 0;
+        }
+        #educationCard .graduation-info {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            padding: 14px 0 0;
+            gap: 8px;
+        }
+        #educationCard .graduation-info span {
+            color: var(--muted);
+            font-size: 13px;
+        }
+        #educationCard .graduation-info strong {
+            color: var(--ink);
+            font-size: 14px;
+        }
+
+        #contact .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 22px;
+            align-items: stretch;
+        }
+        #contact .contact-grid > [hidden] {
+            display: none !important;
+        }
+        #contact .contact-intro {
+            color: var(--muted);
+            line-height: 1.8;
+            margin: 16px 0;
+        }
+        #contact .contact-info-item {
+            padding: 14px 0;
+            border-top: 1px solid var(--line);
+        }
+        #contact .contact-info-item > span {
+            display: block;
+            font-size: 13px;
+            color: var(--muted);
+            margin-bottom: 7px;
+        }
+        #contact .contact-info-item strong {
+            font-size: 16px;
+            color: var(--ink);
+        }
+        #contact .contact-interests {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        #contact .contact-interests span {
+            padding: 8px 13px;
+            border-radius: 9px;
+            border: 1px solid #3b82f640;
+            background: #3b82f615;
+            color: var(--ink);
+            font-size: 12px;
+            transition: transform .25s ease, box-shadow .25s ease;
+        }
+        @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+            body:not(.motion-paused) #contact .contact-interests span:hover {
+                transform: translateY(-3px);
+                box-shadow: 0 0 14px #3b82f640;
+            }
+        }
+        @media (max-width: 768px) {
+            #contact .contact-grid { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 480px) {
+            #educationCard .university-logo-box {
+                width: 48px;
+                height: 48px;
+            }
+            #educationCard .university-profile {
+                gap: 8px;
+                padding: 9px;
+            }
+        }
+    
+        /* Theme-aware splash and education details, after external styles. */
+        #educationCard .education-information .degree-details[hidden],
+        #educationCard .education-information .diploma-details[hidden] {
+            display: none !important;
+        }
+        body:not(.dark) #splash {
+            background:
+                radial-gradient(ellipse at 15% 10%, #b9d8ff88, transparent 55%),
+                radial-gradient(ellipse at 90% 85%, #a5e7f388, transparent 55%),
+                linear-gradient(135deg, #f8fbff, #dfedff) !important;
+            color: #153557;
+        }
+        body:not(.dark) #splash::before {
+            background: radial-gradient(circle, #7ab6ff55, transparent 70%);
+            border-color: #60a5fa55;
+            box-shadow: 0 0 0 28px #6fa1f117;
+        }
+        body:not(.dark) #splash::after {
+            background: radial-gradient(circle, #5ee7df44, transparent 70%);
+            border-color: #38bdf855;
+            box-shadow: 0 0 0 28px #65ddf117;
+        }
+        body:not(.dark) #splash .splash-mark {
+            color: #143f80 !important;
+            text-shadow: 0 0 25px #60a5fa40;
+        }
+        body:not(.dark) #splash .splash-sub { color: #416e9e !important; }
+        body:not(.dark) #splash .splash-progress { background: #c4d9f0; }
+        body:not(.dark) #splash .splash-progress span {
+            background: linear-gradient(90deg, #2563eb, #38bdf8, #818cf8);
+        }
+        body:not(.dark) #splash .splash-skip {
+            background: #ffffffaa;
+            color: #2458a2;
+            border-color: #a5c7ef;
+        }
+        body:not(.dark) #splash .splash-content::before { border-color: #3b82f655; }
+        body:not(.dark) #splash .splash-content::after { border-color: #06b6d455; }
+        body:not(.dark) #cinemaTransition { background: transparent; }
+        body:not(.dark) #cinemaTransition .tv-top,
+        body:not(.dark) #cinemaTransition .tv-bottom {
+            background: linear-gradient(135deg, #fff, #e0efff, #b9d8fa);
+            box-shadow: 0 0 35px #60a5fa55;
+        }
+
+        .portfolio-footer {
+            max-width: 1180px;
+            margin: 32px auto 0;
+            padding: 18px 12px;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+
+            border-top: 1px solid var(--line);
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .portfolio-footer strong {
+            color: var(--ink);
+        }
+
+        @media (max-width: 600px) {
+            .portfolio-footer {
+                justify-content: center;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- Apply the saved theme before the splash screen can appear. -->
+<script>
+(() => {
+    let theme = 'dark';
+    try {
+        theme = localStorage.getItem('husna-dashboard-theme-arcade') || 'dark';
+    } catch {}
+    document.body.classList.toggle('dark', theme === 'dark');
+})();
+</script>
+
+<!-- ANIMATED BACKGROUND -->
+<canvas id="gameBackdrop" aria-hidden="true"></canvas>
+
+<!-- SPLASH SCREEN -->
+<div id="splash" role="region" aria-label="Portfolio introduction">
+
+    <div class="splash-content">
+
+        <div id="splashMark"
+                class="splash-mark"
+                aria-label="Husna Balqis Wan Yusoff">
+        </div>
+
+        <div class="splash-sub">Software Developer</div>
+
+        <div class="splash-progress" aria-hidden="true">
+            <span></span>
+        </div>
+
+    </div>
+
+    <button type="button"
+            class="splash-skip"
+            id="splashSkip">
+        Skip intro ↗
+    </button>
+
+</div>
+
+<a class="skip" href="#dashboardMain">Skip to content</a>
+
+<!-- NAVIGATION -->
+<aside class="sidebar" id="sidebar">
+
+    <a href="#overview" class="brand brand-link">
+
+        <span class="brand-logo">
+            <span>HB</span>
+            <img src="assets/images/DPicture.png"
+                    data-profile-photo
+                    alt=""
+                    hidden>
+        </span>
+
+        <span>
+            <span class="brand-title">Husna Balqis Wan Yusoff</span>
+            <br>
+            <span class="brand-sub">Personal portfolio</span>
+        </span>
+
+    </a>
+
+    <nav aria-label="Main navigation">
+
+        <p class="side-label">Portfolio</p>
+
+        <div class="nav-list">
+
+            <a class="nav-link active" href="#overview">
+                <span class="nav-icon" aria-hidden="true">▦</span>
+                Overview
+            </a>
+
+            <a class="nav-link" href="#about">
+                <span class="nav-icon" aria-hidden="true">◎</span>
+                About me
+            </a>
+
+            <a class="nav-link" href="#experience">
+                <span class="nav-icon" aria-hidden="true">▤</span>
+                Experience
+            </a>
+
+            <a class="nav-link" href="#projects">
+                <span class="nav-icon" aria-hidden="true">◫</span>
+                Projects
+            </a>
+
+            <a class="nav-link" href="#skills">
+                <span class="nav-icon" aria-hidden="true">◈</span>
+                Technical skills and Tools
+            </a>
+
+            <!-- GALLERY TEMPORARILY HIDDEN -->
+            <a class="nav-link" href="#gallery" hidden>
+                <span class="nav-icon" aria-hidden="true">▧</span>
+                Gallery
+            </a>
+
+            <a class="nav-link" href="#contact">
+                <span class="nav-icon" aria-hidden="true">✉</span>
+                Contact
+            </a>
+
+        </div>
+
+    </nav>
+
+    <div class="side-bottom">
+
+    <a class="side-cv"
+    href="assets/documents/resume.pdf"
+    data-resume-link
+    download="Husna_Balqis_Resume.pdf">
+
+        Download Résumé <span>↓</span>
+
+    </a>
+
+        <span class="side-footer">
+            © 2026 Husna Balqis Wan Yusoff
+        </span>
+
+    </div>
+
+</aside>
+
+<div id="scrim" class="overlay-scrim"></div>
+
+<div class="shell">
+
+    <!-- TOP BAR -->
+    <header class="topbar">
+
+        <div class="top-left">
+
+            <button class="icon-button menu-button"
+                    id="menuBtn"
+                    aria-label="Open menu"
+                    aria-controls="sidebar"
+                    aria-expanded="false">
+                ☰
+            </button>
+
+            <div class="bread">
+                Portfolio / <strong id="breadcrumb">Overview</strong>
+            </div>
+
+        </div>
+
+        <div class="top-actions">
+
+            <button type="button"
+                    class="icon-button motion-toggle"
+                    id="motionBtn"
+                    aria-pressed="true"
+                    aria-label="Pause visual effects">
+
+                <span class="motion-symbol" aria-hidden="true">≈</span>
+                <span class="motion-label">Motion on</span>
+
+            </button>
+
+            <button class="icon-button"
+                    id="themeBtn"
+                    aria-label="Switch theme"
+                    title="Switch theme">
+                ☾
+            </button>
+
+            <a class="top-avatar"
+                href="#about"
+                aria-label="About Husna">
+                HB
+            </a>
+
+        </div>
+
+    </header>
+
+    <main id="dashboardMain" tabindex="-1">
+
+        <!-- =========================
+                ABOUT ME
+        ========================== -->
+
+        <section class="page active" id="about">
+
+            <div class="page-header">
+                <h1 class="page-title">About me</h1>
+            </div>
+
+            <div class="about-grid">
+
+                <!-- PROFILE -->
+            <article class="card wide about-showcase">
+
+                <div class="about-portrait">
+                    <img src="assets/images/DPicture.png"
+                        data-profile-photo
+                        alt="Husna Balqis">
+                </div>
+
+                <div class="showcase-intro">
+
+                    <div class="availability internship-available">
+                        <i></i> Seeking internship opportunities
+                    </div>
+
+                    <h1 style="
+                        font-family: 'Fraunces', Georgia, serif !important;
+                        font-size: 32px !important;
+                        font-weight: 500;
+                        line-height: 1.2;
+                        letter-spacing: -0.045em;
+                    ">
+                        Hi, I'm Husna Balqis Wan Yusoff.
+                    </h1>
+
+                    <h2>Computer Science Student</h2>
+
+                    <p>
+                        I am a final-year Bachelor of Computer Science student at 
+                        Universiti Teknologi MARA (UiTM), Kuala Terengganu.
+                        I previously completed my Diploma in Computer Science 
+                        and am currently pursuing my degree.
+                        My interests include web, mobile and software development, machine learning,
+                        data analytics and creating practical digital solutions.
+                    </p>
+
+                    <!-- INTERNSHIP HIGHLIGHT -->
+
+                    <div class="internship-period">
+
+                        <span class="internship-icon">📅</span>
+
+                        <div>
+                            <span>Internship Period</span>
+                            <strong>15 March – 18 June 2027</strong>
+                        </div>
+
+                    </div>
+
+                    <div class="showcase-actions">
+
+                        <a href="#projects" class="btn">
+                            Explore My Projects ↗
+                        </a>
+
+                        <a href="#contact" class="btn secondary">
+                            Contact Me
+                        </a>
+
+                    </div>
+
+                </div>
+
+                <!-- MORE ABOUT ME -->
+
+                <details class="personal-details">
+
+                    <summary>
+                        More about me
+                        <span class="details-arrow">⌄</span>
+                    </summary>
+
+                    <div class="personal-description">
+
+                        <div class = "personal-copy">
+                            <p>
+                                My journey in Computer Science began with my
+                                diploma, where I developed an interest in how
+                                technology works and how it can make everyday
+                                tasks easier. Since then, I have continued my
+                                studies at UiTM, exploring different areas
+                                within the technology field.
+                            </p>
+
+                            <p>
+                                During my diploma internship at Manis FM,
+                                I gained practical exposure to software testing,
+                                frontend improvements and backend system
+                                development. Those experiences encouraged me
+                                to become more curious, adaptable and willing
+                                to learn beyond the classroom.
+                            </p>
+
+                            <p>
+                                I believe that learning is a continuous journey.
+                                What excites me most is not simply completing
+                                a project, but understanding how things work,
+                                overcoming challenges and seeing how my ideas
+                                can become something useful.
+                            </p>
+
+                            <p>
+                                I am currently looking for an internship
+                                opportunity where I can contribute, explore
+                                new technologies and grow both professionally
+                                and personally.
+                            </p>
+                        </div>
+                        
+                        <div class="personal-journey">
+
+                            <h3>My journey so far</h3>
+
+                            <div class="journey-row">
+                                <span>2025</span>
+                                <p>Completed my Diploma in Computer Science.</p>
+                            </div>
+
+                            <div class="journey-row">
+                                <span>Degree</span>
+                                <p>Continued my Bachelor's Degree in Computer Science (Hons.).</p>
+                            </div>
+
+                            <div class="journey-row">
+                                <span>2026</span>
+                                <p>Final-year Computer Science studies and project development.</p>
+                            </div>
+
+                            <div class="journey-row upcoming">
+                                <span>2027</span>
+                                <p>Industrial internship from March.</p>
+                            </div>
+
+                        </div>
+                    </div>
+
+                </details>
+
+            </article>
+
+                <!-- EDUCATION AND CGPA -->
+
+                <article class="card education-card" id="educationCard">
+
+                    <div class="section-heading">
+                        <h2>Education & Academic Performance</h2>
+                    </div>
+
+                    <div class="education-tabs">
+
+                        <button type="button"
+                                data-education="diploma"
+                                aria-pressed="false">
+                            Diploma
+                        </button>
+
+                        <button type="button"
+                                data-education="degree"
+                                aria-pressed="true">
+                            Degree
+                        </button>
+
+                    </div>
+
+                    <div class="education-summary">
+
+                        <div class="edu-result-ring"
+                            id="educationRing"
+                            style="--value:90.75%">
+
+                            <div class="edu-result-inner">
+                                <strong id="educationCgpa">3.63</strong>
+                                <small>CGPA / 4.00</small>
+                            </div>
+
+                        </div>
+
+                        <div class="education-information">
+
+                            <span class="edu-status ongoing"
+                                id="educationStatus">
+                                Ongoing
+                            </span>
+
+                            <h3 id="educationTitle">
+                                Degree overview
+                            </h3>
+
+                            <p id="educationDescription">
+                                Currently pursuing Computer Science at UiTM.
+                            </p>
+
+                            <!-- Degree-specific university details -->
+                            <div class="degree-details">
+                                <div class="university-profile">
+                                    <div class="university-logo-box">
+                                        <span aria-hidden="true">UiTM</span>
+                                        <img src="assets/images/uitm-logo.png"
+                                                alt="Universiti Teknologi MARA"
+                                                class="university-logo"
+                                                onerror="this.hidden = true">
+                                    </div>
+
+                                    <div class="university-name">
+                                        <h3>UiTM Kuala Terengganu</h3>
+                                        <p>Bachelor of Computer Science (Hons.)</p>
+                                    </div>
+                                </div>
+
+                                <div class="graduation-info">
+                                    <span>Expected Graduation</span>
+                                    <!-- Confirm the actual graduation date before publishing. -->
+                                    <strong>2027 (to be confirmed)</strong>
+                                </div>
+                            </div>
+
+                            <!-- Diploma-specific university details -->
+                            <div class="diploma-details" hidden style="display:none!important">
+                                <div class="university-profile">
+                                    <div class="university-logo-box">
+                                        <span aria-hidden="true">UiTM</span>
+                                        <img src="assets/images/uitm-logo.png"
+                                                alt="Universiti Teknologi MARA"
+                                                class="university-logo"
+                                                onerror="this.hidden = true">
+                                    </div>
+
+                                    <div class="university-name">
+                                        <h3>UiTM Kuala Terengganu </h3>
+                                        <p>Diploma in Computer Science</p>
+                                    </div>
+                                </div>
+
+                                <div class="graduation-info">
+                                    <span>Year of Completion</span>
+                                    <!-- Replace with your actual diploma completion year. -->
+                                    <strong>March 2025</strong>
+                                </div>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+                <!-- ACHIEVEMENTS -->
+
+                <article class="card achievement-side">
+
+                    <div class="section-heading">
+                        <h2>Achievements & Milestones</h2>
+                    </div>
+
+                    <div class="milestone-list">
+
+                        <div class="milestone">
+                            <span>🎓</span>
+                            <div>
+                                <strong>Diploma in Computer Science</strong>
+                                <p>Successfully completed.</p>
+                            </div>
+                        </div>
+
+                        <div class="milestone">
+                            <span>💼</span>
+                            <div>
+                                <strong>IT Internship</strong>
+                                <p>Manis FM — Husa Network.</p>
+                            </div>
+                        </div>
+
+                        <div class="milestone">
+                            <span>🏆</span>
+                            <div>
+                                <strong>Hack the Future 5.0</strong>
+                                <p>Deputy Programme Director.</p>
+                            </div>
+                        </div>
+
+                    </div>
+
+                </article>
+
+                <!-- CERTIFICATES -->
+
+                <article class="card wide certificate-card">
+
+                    <div class="section-heading">
+                        <h2>Certificates</h2>
+                    </div>
+
+                    <div class="certificate-grid"
+                        id="certificateGrid">
+                    </div>
+
+                </article>
+
+            </div>
+
+        </section>
+
+        <!-- =========================
+                OVERVIEW
+        ========================== -->
+
+        <section class="page" id="overview" hidden>
+
+            <div class="page-header">
+                <div>
+                    <!-- <h1 class="page-title">My portfolio</h1> -->
+                    <p class="subtext">
+                        <!-- Explore my journey, work and what I’m learning. -->
+                    </p>
+                </div>
+            </div>
+
+            <div class="studio-board">
+
+                <!-- HERO -->
+                <section class="studio-hero card">
+
+                    <div class="hero-energy" aria-hidden="true">
+                        <div class="energy-halo"></div>
+                        <div class="energy-ring ring-three"></div>
+                        <div class="energy-ring ring-two"></div>
+                        <div class="energy-ring"></div>
+                        <div class="energy-core"></div>
+                    </div>
+
+                    <div class="studio-intro">
+
+                        <div class="intro-label" id="heroRole">Computer science student</div>
+
+                        <h1 style="font-size: 32px !important; line-height: 1.2;">
+                            Hi, I'm Husna Balqis Wan Yusoff.
+                        </h1>
+
+                        <p>
+                            I learn by doing, and I'm still figuring
+                            out what fits best. I’m passionate about
+                            exploring different areas of software
+                            development.
+                        </p>
+
+                        <div class="hero-actions">
+
+                            <a class="btn" href="#projects">
+                                View my work ↗
+                            </a>
+
+                            <a class="btn secondary" href="#contact">
+                                Get in touch
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+                <!-- PROFILE CARD -->
+                <section class="studio-profile card">
+
+                    <div class="profile-top">
+
+                        <div class="profile-photo">
+                            <div class="portrait-fallback">HB</div>
+
+                            <img src="assets/images/DPicture.png"
+                                data-profile-photo
+                                alt="Husna Balqis Wan Yusoff"
+                                data-fallback>
+                        </div>
+
+                        <div>
+                            <h2>Husna Balqis Wan Yusoff</h2>
+
+                            <p class="profile-degree">
+                                Bachelor of Computer Science (Hons.)
+                            </p>
+
+                            <p class="subtext">
+                                UiTM Kuala Terengganu
+                            </p>
+                        </div>
+
+                    </div>
+
+                    <div class="internship-highlight">
+
+                        <div class="availability">
+                            <i></i> Seeking internship opportunities
+                        </div>
+
+                        <strong class="internship-date">
+                            15 Mar – 18 Jun 2027
+                        </strong>
+
+                        <span class="internship-duration">
+                            Available for 3–6 months
+                        </span>
+
+                    </div>
+
+                    <div class="edu-mini">
+                        <span>Diploma ✓</span>
+                        <b aria-hidden="true">→</b>
+                        <span>Degree · Ongoing</span>
+                    </div>
+
+                    <div class="profile-actions">
+
+                        <a class="text-link" href="#about">
+                            More about me ↗
+                        </a>
+
+                        <a class="text-link" href="#contact">
+                            Get in touch ↗
+                        </a>
+
+                    </div>
+
+                </section>
+
+                <!-- FEATURED PROJECTS -->
+                <section class="card studio-featured">
+
+                    <div class="section-heading">
+                        <h2>Featured work</h2>
+
+                        <a class="text-link" href="#projects">
+                            All projects ↗
+                        </a>
+                    </div>
+
+                    <div class="home-project-grid"
+                            id="featuredGrid">
+                    </div>
+
+                </section>
+
+                <!-- FEATURED SKILLS -->
+                <section class="card studio-skills">
+
+                    <div class="section-heading">
+
+                        <h2>Technical skills and Tools</h2>
+
+                        <a class="text-link" href="#skills">
+                            View all ↗
+                        </a>
+
+                    </div>
+
+                    <div class="skills-mini" id="featuredSkills"></div>
+
+                </section>
+
+                <!-- STATISTICS -->
+                <section class="card studio-stats">
+
+                    <div class="section-heading">
+                        <h2>My work at a glance</h2>
+                    </div>
+
+                    <div class="studio-metrics">
+
+                        <a href="#projects" class="studio-metric">
+
+                            <span class="summary-num" id="projectCount">
+                                4
+                            </span>
+
+                            <span class="summary-label">
+                                Featured projects
+                            </span>
+
+                        </a>
+
+                        <a href="#skills" class="studio-metric">
+
+                            <span class="summary-num" id="skillCount">
+                                12
+                            </span>
+
+                            <span class="summary-label">
+                                Technical skills and Tools
+                            </span>
+
+                        </a>
+
+                        <a href="#experience" class="studio-metric">
+
+                            <span class="summary-num">1</span>
+
+                            <span class="summary-label">
+                                IT internship
+                            </span>
+
+                        </a>
+
+                    </div>
+
+                </section>
+
+                <!-- TEMPORARILY HIDDEN GALLERY -->
+                <section class="card studio-gallery" hidden>
+
+                    <div class="section-heading">
+                        <h2>Moments &amp; milestones</h2>
+
+                        <a href="#gallery" class="text-link">
+                            Gallery ↗
+                        </a>
+                    </div>
+
+                    <div class="mini-gallery" id="miniGallery"></div>
+
+                </section>
+
+                <!-- QUOTE -->
+                <section class="card studio-quote">
+
+                    <blockquote class="quote">
+
+                        “The important thing is not to stop
+                        questioning. Curiosity has its own
+                        reason for existing.”
+
+                        <cite>— Albert Einstein</cite>
+
+                    </blockquote>
+
+                </section>
+
+            </div>
+
+        </section>
+
+        <!-- CERTIFICATE POPUP -->
+
+        <dialog id="certificateModal" class="certificate-modal">
+
+            <div class="certificate-dialog-content">
+
+                <button id="closeCertificate"
+                        class="certificate-close"
+                        type="button"
+                        aria-label="Close certificate">
+                    ×
+                </button>
+
+                <p id="certificateIssuer"></p>
+
+                <h2 id="certificateTitle"></h2>
+
+                <p id="certificateDescription"></p>
+
+                <img id="certificateImage"
+                    alt="Certificate preview">
+            </div>
+
+        </dialog>
+
+        <!-- =========================
+                EXPERIENCE
+        ========================== -->
+
+        <section class="page" id="experience" hidden>
+
+            <div class="page-header">
+                <h1 class="page-title">Experience & Journey</h1>
+                <p class="subtext">
+                    My practical, academic and leadership experiences.
+                </p>
+            </div>
+
+            <div class="career-timeline">
+
+                <!-- INTERNSHIP -->
+
+                <details class="card experience-entry" open>
+
+                    <summary>
+
+                        <div class="experience-heading">
+                            <span class="experience-icon">💼</span>
+
+                            <div>
+                                <h2>IT Intern</h2>
+                                <p>Manis FM (Husa Network)</p>
+                                <span class="tag">Diploma Internship</span>
+                            </div>
+                        </div>
+
+                        <span class="timeline-chevron">⌄</span>
+
+                    </summary>
+
+                    <div class="experience-details">
+
+                        <h3>Responsibilities</h3>
+
+                        <ul>
+                            <li>Assisted with frontend design enhancements.</li>
+                            <li>Supported backend development of an employee leave system.</li>
+                            <li>Performed system testing and client website testing.</li>
+                            <li>Supported colleagues with IT-related tasks.</li>
+                        </ul>
+
+                        <h3>Skills gained</h3>
+
+                        <div class="experience-tags">
+                            <span>Software Testing</span>
+                            <span>Web Development</span>
+                            <span>Debugging</span>
+                            <span>Teamwork</span>
+                        </div>
+
+                    </div>
+
+                </details>
+
+
+                <!-- LEADERSHIP -->
+
+                <details class="card experience-entry">
+
+                    <summary>
+
+                        <div class="experience-heading">
+                            <span class="experience-icon">🏆</span>
+
+                            <div>
+                                <h2>Deputy Programme Director</h2>
+                                <p>Hack the Future 5.0</p>
+                                <span class="tag">Leadership · SULAM</span>
+                            </div>
+                        </div>
+
+                        <span class="timeline-chevron">⌄</span>
+
+                    </summary>
+
+                    <div class="experience-details">
+
+                        <h3>Responsibilities</h3>
+
+                        <ul>
+                            <li>Assisted in programme planning and preparation.</li>
+                            <li>Coordinated programme committees.</li>
+                            <li>Communicated with Politeknik Kuala Terengganu.</li>
+                            <li>Participated in pre-event site scouting.</li>
+                            <li>Helped manage unexpected challenges.</li>
+                        </ul>
+
+                        <h3>Skills gained</h3>
+
+                        <div class="experience-tags">
+                            <span>Leadership</span>
+                            <span>Communication</span>
+                            <span>Team Coordination</span>
+                            <span>Problem Solving</span>
+                        </div>
+
+                    </div>
+
+                </details>
+
+
+                <!-- FINAL YEAR PROJECT -->
+
+                <details class="card experience-entry">
+
+                    <summary>
+
+                        <div class="experience-heading">
+
+                            <span class="experience-icon">💻</span>
+
+                            <div>
+                                <h2>Final Year Project</h2>
+                                <p>NutriPredict</p>
+                                <span class="tag">Machine Learning · Ongoing</span>
+                            </div>
+
+                        </div>
+
+                        <span class="timeline-chevron">⌄</span>
+
+                    </summary>
+
+                    <div class="experience-details">
+
+                        <h3>Project involvement</h3>
+
+                        <ul>
+                            <li>Data preparation and feature engineering.</li>
+                            <li>Random Forest model development and evaluation.</li>
+                            <li>Web application interface development.</li>
+                            <li>System integration and testing.</li>
+                        </ul>
+
+                        <div class="experience-tags">
+                            <span>Python</span>
+                            <span>Machine Learning</span>
+                            <span>Streamlit</span>
+                            <span>Data Analytics</span>
+                        </div>
+
+                        <a href="#projects" class="btn secondary">
+                            Explore Projects ↗
+                        </a>
+
+                    </div>
+
+                </details>
+
+            </div>
+
+        </section>
+
+        <!-- =========================
+                PROJECTS
+        ========================== -->
+
+        <section class="page" id="projects" hidden>
+
+            <div class="page-header">
+
+                <div>
+
+                    <h1 class="page-title">Selected projects</h1>
+
+                    <p class="subtext">
+
+                        Explore my web, machine learning
+                        and computing projects.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="toolbar">
+
+                <div id="projectFilters" class="filters"></div>
+
+                <label class="search">
+
+                    <span aria-hidden="true">⌕</span>
+
+                    <input id="projectSearch"
+                            type="search"
+                            placeholder="Search projects"
+                            aria-label="Search projects">
+
+                </label>
+
+            </div>
+
+            <div class="projects-grid" id="projGrid"></div>
+
+            <div class="empty-state" id="emptyProjects" hidden>
+                No projects match your search.
+            </div>
+
+        </section>
+
+        <!-- =========================
+                TECHNICAL SKILLS
+        ========================== -->
+
+        <section class="page" id="skills" hidden>
+
+            <div class="page-header">
+
+                <div>
+
+                    <h1 class="page-title">Technical skills and Tools</h1>
+
+                    <p class="subtext">
+
+                        Technologies and tools I've explored
+                        through practical work.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="toolbar">
+
+                <div class="filters" id="skillFilters"></div>
+
+            </div>
+
+            <div class="skills-grid" id="skillsGrid"></div>
+                <section class="card coursework-panel">
+
+                    <h2>Relevant Coursework</h2>
+
+                    <p class="subtext">
+                        Academic foundations in Computer Science.
+                    </p>
+
+                    <ul class="coursework-grid">
+                        <li><span>🧩</span> Data Structures</li>
+                        <li><span>🔀</span> Algorithm Analysis and Design</li>
+                        <li><span>⚙️</span> Parallel Processing</li>
+                        <li><span>💻</span> Compiler Design</li>
+                        <li><span>🔍</span> Data Mining</li>
+                        <li><span>🧠</span> Machine Learning</li>
+                        <li><span>🛡️</span> Cybersecurity</li>
+                    </ul>
+
+                </section>
+
+        </section>
+
+        <!-- =========================
+                GALLERY — TEMPORARILY HIDDEN
+        ========================== -->
+
+        <section class="page" id="gallery" hidden>
+
+            <div class="page-header">
+
+                <div>
+
+                    <h1 class="page-title">
+                        Moments &amp; milestones
+                    </h1>
+
+                    <p class="subtext">
+                        Photos, certificates and memorable experiences.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <p class="subtext">
+                The gallery is temporarily unavailable.
+            </p>
+
+            <div class="toolbar" hidden>
+
+                <div id="galleryFilters" class="filters"></div>
+
+            </div>
+
+            <div class="gallery-grid" id="galleryGrid" hidden></div>
+
+        </section>
+
+        <!-- =========================
+             CONTACT
+        ========================== -->
+
+        <section class="page" id="contact" hidden>
+
+            <div class="page-header">
+
+                <div>
+
+                    <h1 class="page-title">Let’s connect.</h1>
+
+                    <p class="subtext">
+
+                        Get in touch about internship
+                        opportunities or projects.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="contact-grid">
+
+                <!-- MESSAGE FORM DISABLED -->
+                <div class="card" hidden>
+                </div>
+
+                <!-- CONTACT LINKS -->
+                <div class="card">
+
+                    <h2>Find me online</h2>
+
+                    <div class="contact-links">
+                        <a href="https://github.com/hssnablqss"
+                            data-github-link
+                            target="_blank"
+                            rel="noopener">
+                            GitHub
+                        </a>
+
+                        <a href="https://www.linkedin.com/in/husna-balqis-b57377309/"
+                            data-linkedin-link
+                            target="_blank"
+                            rel="noopener">
+                            LinkedIn
+                        </a>
+
+                        <a class="side-cv"
+                        href="assets/documents/resume.pdf"
+                        data-resume-link
+                        download="Husna_Balqis_Resume.pdf">
+
+                            Download Résumé <span>↓</span>
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+                <!-- INTERNSHIP OPPORTUNITIES -->
+                <div class="card contact-opportunity">
+
+                    <h2>Let's work together.</h2>
+
+                    <div class="availability">
+                        <i></i> Seeking internship opportunities
+                    </div>
+
+                    <p class="contact-intro">
+                        I am eager to gain hands-on industry experience,
+                        contribute to meaningful projects and continue
+                        developing my technical and professional skills.
+                    </p>
+
+                    <div class="contact-info-item">
+                        <span>Internship Period</span>
+                        <strong>15 March – 18 June 2027</strong>
+                    </div>
+
+                    <div class="contact-info-item">
+                        <span>Internship Duration</span>
+                        <strong>3–6 Months (Flexible)</strong>
+                    </div>
+                
+                    <div class="contact-info-item">
+                        <span>Preferred Locations</span>
+                        <strong>Selangor / Kuala Lumpur</strong>
+                    </div>
+
+                    <div class="contact-info-item">
+                        <span>Areas of Interest</span>
+                        <div class="contact-interests">
+                            <span>Software Development</span>
+                            <span>Web Development</span>
+                            <span>Software Testing</span>
+                            <span>AI &amp; Machine Learning</span>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <footer class="portfolio-footer">
+            <span>Designed &amp; developed by <strong>Husna Balqis Wan Yusoff</strong></span>
+            <span>&copy; 2026 All rights reserved.</span>
+        </footer>
+
+    </main>
+
+</div>
+
+<!-- =========================
+     PROJECT DETAIL MODAL
+========================== -->
+
+<div class="modal"
+     id="detailModal"
+     role="dialog"
+     aria-modal="true"
+     aria-labelledby="detailTitle"
+     hidden>
+
+    <div class="dialog">
+
+        <div class="dialog-head">
+
+            <h2 id="detailTitle"></h2>
+
+            <button id="closeDetail"
+                    type="button"
+                    class="icon-button"
+                    aria-label="Close">
+                ×
+            </button>
+
+        </div>
+
+        <div class="dialog-body" id="detailBody"></div>
+
+        <div class="modal-footer">
+
+            <button type="button"
+                    id="detailPrev"
+                    class="btn secondary">
+
+                ← Prev
+
+            </button>
+
+            <span id="detailCount"
+                  class="modal-count"
+                  aria-live="polite">
+            </span>
+
+            <button id="mediaZoom"
+                    type="button"
+                    class="media-zoom-button"
+                    aria-pressed="false"
+                    hidden>
+
+                Zoom in +
+
+            </button>
+
+            <button type="button"
+                    id="detailNext"
+                    class="btn secondary">
+
+                Next →
+
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- JAVASCRIPT FILES -->
+<script src="js/data.js"></script>
+<script src="js/project-details.js"></script>
+<script src="js/script.js"></script>
+<script src="js/effects.js"></script>
+<script src="js/interactive.js"></script>
+<script src="js/showcase.js"></script>
+<script src="js/cinematic.js"></script>
+<script src="js/enhancements.js"></script>
+<script src="js/laptop-preview.js"></script>
+<script src="js/project-background.js"></script>
+<script src="js/overview-contact.js"></script>
+
+<!-- Synchronize the selected academic tab and corresponding details. -->
+<script>
+(() => {
+    const card = document.getElementById('educationCard');
+    if (!card) return;
+
+    const tabs = Array.from(card.querySelectorAll('[data-education]'));
+    const details = Array.from(card.querySelectorAll('.degree-details, .diploma-details'));
+
+    function showDetails(type) {
+        details.forEach(panel => {
+            const visible = panel.classList.contains(type + '-details');
+            panel.hidden = !visible;
+            panel.style.setProperty('display', visible ? 'block' : 'none', 'important');
+        });
+    }
+
+    function syncDetails() {
+        const selected = tabs.find(tab => tab.getAttribute('aria-pressed') === 'true');
+        showDetails(selected?.dataset.education || 'degree');
+    }
+
+    // Existing scripts still control CGPA, status, and description.
+    tabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+            showDetails(tab.dataset.education);
+        });
+    });
+
+    const observer = new MutationObserver(syncDetails);
+    tabs.forEach(tab => observer.observe(tab, {
+        attributes: true,
+        attributeFilter: ['aria-pressed']
+    }));
+
+    syncDetails();
+})();
+</script>
+
+</body>
+</html>

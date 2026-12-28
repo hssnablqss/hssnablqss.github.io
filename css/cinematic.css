@@ -1,0 +1,277 @@
+/* ============================================
+   CINEMATIC RETRO TV TRANSITION
+============================================ */
+
+#cinemaTransition {
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    pointer-events: none;
+    overflow: hidden;
+    visibility: hidden;
+}
+
+#cinemaTransition.is-playing {
+    visibility: visible;
+}
+
+.tv-panel {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    height: 50.5%;
+
+    background:
+        repeating-linear-gradient(
+            0deg,
+            transparent 0px,
+            transparent 3px,
+            #38bdf80a 4px
+        ),
+        linear-gradient(120deg, #071426, #12396a);
+}
+
+.tv-top {
+    top: 0;
+}
+
+.tv-bottom {
+    bottom: 0;
+}
+
+.is-playing .tv-top {
+    animation: tvOpenTop .7s ease-in-out both;
+}
+
+.is-playing .tv-bottom {
+    animation: tvOpenBottom .7s ease-in-out both;
+}
+
+.tv-scanline {
+    position: absolute;
+    left: 0;
+    top: 50%;
+    width: 100%;
+    height: 2px;
+
+    background: #7dd3fc;
+    box-shadow: 0 0 22px #38bdf8;
+
+    opacity: 0;
+}
+
+.is-playing .tv-scanline {
+    animation: tvScanline .7s ease both;
+}
+
+@keyframes tvOpenTop {
+    0%, 15% {
+        transform: translateY(0);
+    }
+
+    100% {
+        transform: translateY(-101%);
+    }
+}
+
+@keyframes tvOpenBottom {
+    0%, 15% {
+        transform: translateY(0);
+    }
+
+    100% {
+        transform: translateY(101%);
+    }
+}
+
+@keyframes tvScanline {
+    0% {
+        opacity: 0;
+        transform: scaleX(.3);
+    }
+
+    25% {
+        opacity: .8;
+        transform: scaleX(1);
+    }
+
+    100% {
+        opacity: 0;
+        transform: scaleX(1);
+    }
+}
+
+
+/* ============================================
+   WAVE TEXT ANIMATION
+============================================ */
+
+.cine-word {
+    display: inline-block;
+    white-space: nowrap;
+}
+
+.cine-letter {
+    display: inline-block;
+}
+
+.cine-wave .cine-letter {
+    animation: textWave .65s cubic-bezier(.2,.8,.2,1) both;
+    animation-delay: var(--letter-delay);
+}
+
+@keyframes textWave {
+
+    0% {
+        transform: translateY(14px);
+        opacity: .25;
+    }
+
+    55% {
+        transform: translateY(-5px);
+        opacity: 1;
+    }
+
+    100% {
+        transform: translateY(0);
+        opacity: 1;
+    }
+
+}
+
+
+/* ============================================
+   ANIMATED OVERVIEW TITLE
+============================================ */
+
+#overview .studio-intro h1.cine-shimmer {
+
+    background: linear-gradient(
+        100deg,
+        #ffffff 15%,
+        #60a5fa 40%,
+        #38bdf8 50%,
+        #ffffff 75%
+    );
+
+    background-size: 230% 100%;
+
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+
+    animation: titleShimmer 1.5s ease both;
+}
+
+@keyframes titleShimmer {
+    from {
+        background-position: 100% 50%;
+    }
+
+    to {
+        background-position: 0% 50%;
+    }
+}
+
+
+/* ============================================
+   BUTTON INTERACTIONS
+============================================ */
+
+.btn,
+.nav-link,
+.education-tabs button,
+.certificate-button {
+    transition:
+        transform .25s,
+        box-shadow .25s,
+        border-color .25s;
+}
+
+@media (hover: hover) {
+
+    body:not(.motion-paused) .btn:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 0 22px #38bdf844;
+    }
+
+    body:not(.motion-paused) .nav-link:hover {
+        box-shadow: 0 0 18px #38bdf825;
+    }
+
+}
+
+.btn:active {
+    transform: scale(.96);
+}
+
+
+/* ============================================
+   MOTION ACCESSIBILITY
+============================================ */
+
+body.motion-paused #cinemaTransition {
+    display: none;
+}
+
+body.motion-paused .cine-letter,
+body.motion-paused .cine-shimmer {
+    animation: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    #cinemaTransition {
+        display: none !important;
+    }
+
+    .cine-letter,
+    .cine-shimmer {
+        animation: none !important;
+    }
+
+    .btn:hover {
+        transform: none;
+    }
+}
+
+/* =============================
+   LIGHT MODE CINEMATIC SCREEN
+============================= */
+
+body:not(.dark) #cinemaTransition {
+    background: transparent;
+}
+
+/* Light cinematic panels */
+body:not(.dark) #cinemaTransition .tv-top,
+body:not(.dark) #cinemaTransition .tv-bottom {
+    background: linear-gradient(
+        135deg,
+        #ffffff,
+        #e0efff,
+        #b9d8fa
+    );
+
+    box-shadow: 0 0 35px #60a5fa55;
+}
+
+/* Glowing blue scanline */
+body:not(.dark) #cinemaTransition .tv-scanline,
+body:not(.dark) #cinemaTransition .scanline {
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #60a5fa,
+        #ffffff,
+        #60a5fa,
+        transparent
+    );
+
+    box-shadow: 0 0 18px #3b82f6;
+}
+
+/* Softer cinematic text glow */
+body:not(.dark) .cine-letter {
+    text-shadow: 0 0 15px #60a5fa40;
+}
