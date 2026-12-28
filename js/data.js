@@ -145,109 +145,54 @@ window.PORTFOLIO_DATA = {
 skills: [
 
     // PROGRAMMING
-
-    ['Python', 'Programming', 'Py', null,
-        'python/python-original.svg'],
-
-    ['C++', 'Programming', 'C++', null,
-        'cplusplus/cplusplus-original.svg'],
-
-    ['JavaScript', 'Programming', 'JS', null,
-        'javascript/javascript-original.svg'],
-
-    ['Java', 'Programming', 'Java', null,
-        'java/java-original.svg'],
+    ['Python', 'Programming', '', null, ''],
+    ['C++', 'Programming', '', null, ''],
+    ['JavaScript', 'Programming', '', null, ''],
+    ['Java', 'Programming', '', null, ''],
 
     // WEB DEVELOPMENT
-
-    ['HTML', 'Web Development', 'HTML', null,
-        'html5/html5-original.svg'],
-
-    ['CSS', 'Web Development', 'CSS', null,
-        'css3/css3-original.svg'],
-
-    ['MySQL', 'Databases', 'SQL', null,
-        'mysql/mysql-original.svg'],
-
-    ['Laravel', 'Web Development', 'L', null,
-        'laravel/laravel-original.svg'],
-
-    ['React.js', 'Web Development', 'React', null,
-        'react/react-original.svg'],
-
-    ['Ant Design', 'Web Development', 'Ant', null,
-        'antdesign/antdesign-original.svg'],
-
-    ['Filament', 'Web Development', 'FL'],
-
-    // DATA ANALYTICS
-
-    ['Data Analysis', 'Data Analytics', 'DA'],
-
-    ['Data Cleaning', 'Data Analytics', 'DC'],
-
-    ['Data Visualization', 'Data Analytics', 'DV'],
-
-    ['Pandas', 'Data Analytics', 'PD', null,
-        'pandas/pandas-original.svg'],
-
-    ['NumPy', 'Data Analytics', 'NP', null,
-        'numpy/numpy-original.svg'],
-
-    // MACHINE LEARNING
-
-    ['Machine Learning', 'Machine Learning', 'ML'],
-
-    ['Regression', 'Machine Learning', 'RG'],
-
-    ['Classification', 'Machine Learning', 'CL'],
-
-    ['Scikit-learn', 'Machine Learning', 'SK', null,
-        'scikitlearn/scikitlearn-original.svg'],
-
-    ['WEKA', 'Machine Learning', 'WK'],
-
-    ['RapidMiner', 'Machine Learning', 'RM'],
+    ['HTML', 'Web Development', '', null, ''],
+    ['CSS', 'Web Development', '', null, ''],
+    ['Laravel', 'Web Development', '', null, ''],
+    ['React.js', 'Web Development', '', null, ''],
+    ['Ant Design', 'Web Development', '', null, ''],
+    ['Filament', 'Web Development', '', null, ''],
 
     // DATABASES
+    ['MySQL', 'Databases', '', null, ''],
+    ['Oracle Database', 'Databases', '', null, ''],
+    ['MongoDB', 'Databases', '', null, ''],
 
-    ['Oracle Database', 'Databases', 'OR', null,
-        'oracle/oracle-original.svg'],
+    // DATA ANALYTICS
+    ['Data Analysis', 'Data Analytics', '', null, ''],
+    ['Data Cleaning', 'Data Analytics', '', null, ''],
+    ['Data Visualization', 'Data Analytics', '', null, ''],
+    ['Pandas', 'Data Analytics', '', null, ''],
+    ['NumPy', 'Data Analytics', '', null, ''],
 
-    ['MongoDB', 'Databases', 'MDB', null,
-        'mongodb/mongodb-original.svg'],
+    // MACHINE LEARNING
+    ['Machine Learning', 'Machine Learning', '', null, ''],
+    ['Regression', 'Machine Learning', '', null, ''],
+    ['Classification', 'Machine Learning', '', null, ''],
+    ['Scikit-learn', 'Machine Learning', '', null, ''],
+    ['WEKA', 'Machine Learning', '', null, ''],
+    ['RapidMiner', 'Machine Learning', '', null, ''],
 
     // DEVELOPMENT TOOLS
-
-    ['Streamlit', 'Development Tools', 'ST', null,
-        'streamlit/streamlit-original.svg'],
-
-    ['Jupyter Notebook', 'Development Tools', 'JN', null,
-        'jupyter/jupyter-original.svg'],
-
-    ['Visual Studio Code', 'Development Tools', 'VS', null,
-        'vscode/vscode-original.svg'],
-
-    ['Git', 'Development Tools', 'Git', null,
-        'git/git-original.svg'],
-
-    ['GitHub', 'Development Tools', 'GH', null,
-        'github/github-original.svg'],
-
-    ['BlueJ', 'Development Tools', 'BJ'],
-
-    ['XAMPP', 'Development Tools', 'XA'],
+    ['Streamlit', 'Development Tools', '', null, ''],
+    ['Jupyter Notebook', 'Development Tools', '', null, ''],
+    ['Visual Studio Code', 'Development Tools', '', null, ''],
+    ['Git', 'Development Tools', '', null, ''],
+    ['GitHub', 'Development Tools', '', null, ''],
+    ['BlueJ', 'Development Tools', '', null, ''],
+    ['XAMPP', 'Development Tools', '', null, ''],
 
     // TESTING & SYSTEMS
-
-    ['OWASP ZAP', 'Testing & Systems', 'ZAP'],
-
-    ['Software Testing', 'Testing & Systems', 'QA'],
-
-    ['MPI', 'Testing & Systems', 'MPI']
+    ['OWASP ZAP', 'Testing & Systems', '', null, ''],
+    ['Software Testing', 'Testing & Systems', '', null, ''],
+    ['MPI', 'Testing & Systems', '', null, '']
 
 ],
-
     // ================= PROJECT CASE STUDIES =================
 
     caseStudies: {
